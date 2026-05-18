@@ -1,0 +1,80 @@
+[
+    {
+        "label": "os",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "os",
+        "description": "os",
+        "detail": "os",
+        "documentation": {}
+    },
+    {
+        "label": "glob",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "glob",
+        "description": "glob",
+        "detail": "glob",
+        "documentation": {}
+    },
+    {
+        "label": "pixeltable",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "pixeltable",
+        "description": "pixeltable",
+        "detail": "pixeltable",
+        "documentation": {}
+    },
+    {
+        "label": "transcriptions",
+        "importPath": "pixeltable.functions.openai",
+        "description": "pixeltable.functions.openai",
+        "isExtraImport": true,
+        "detail": "pixeltable.functions.openai",
+        "documentation": {}
+    },
+    {
+        "label": "messages",
+        "importPath": "pixeltable.functions.anthropic",
+        "description": "pixeltable.functions.anthropic",
+        "isExtraImport": true,
+        "detail": "pixeltable.functions.anthropic",
+        "documentation": {}
+    },
+    {
+        "label": "sentence_transformer",
+        "importPath": "pixeltable.functions.huggingface",
+        "description": "pixeltable.functions.huggingface",
+        "isExtraImport": true,
+        "detail": "pixeltable.functions.huggingface",
+        "documentation": {}
+    },
+    {
+        "label": "t",
+        "kind": 5,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "t = pxt.create_table(\n    \"podcasts.episodes\",\n    {\"audio\": pxt.Audio, \"title\": pxt.String},\n    if_exists=\"ignore\",\n)\n# 2. Derived columns — Pixeltable runs each automatically on insert\nt.add_computed_column(\n    transcript=transcriptions(audio=t.audio, model=\"whisper-1\").text,\n    if_exists=\"ignore\",\n)",
+        "detail": "main",
+        "documentation": {}
+    },
+    {
+        "label": "QUERY",
+        "kind": 5,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "QUERY = \"discussion of AI safety with skepticism\"\nresults = (\n    t.order_by(t.summary.similarity(QUERY), asc=False)\n    .limit(5)\n    .select(t.title, t.summary)\n    .collect()\n)\nprint(f\"\\nQuery: {QUERY!r}\\n\")\nfor row in results:\n    print(f\"📻 {row['title']}\\n{row['summary']}\\n{'-' * 60}\")",
+        "detail": "main",
+        "documentation": {}
+    },
+    {
+        "label": "results",
+        "kind": 5,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "results = (\n    t.order_by(t.summary.similarity(QUERY), asc=False)\n    .limit(5)\n    .select(t.title, t.summary)\n    .collect()\n)\nprint(f\"\\nQuery: {QUERY!r}\\n\")\nfor row in results:\n    print(f\"📻 {row['title']}\\n{row['summary']}\\n{'-' * 60}\")",
+        "detail": "main",
+        "documentation": {}
+    }
+]
